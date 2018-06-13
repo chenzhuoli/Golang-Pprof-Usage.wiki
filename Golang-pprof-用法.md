@@ -1,5 +1,10 @@
     注：本文系转载
 
+       go tool pprof bin/dupsdc  http://localhost:6060/debug/pprof/profile
+       进入pprof页面之后top10查看最耗内存的模块
+
+       go tool pprof inuse_objects  http://localhost:6060/debug/pprof/profile
+       进入pprof页面之后top10查看对象创建最多的模块
 
     用go写了一个守护进程程序：用于检测redis的存活状态并将结果写到zookeeper中，部署到redis机器上，对于每个redis实例会有一个goroutine每隔固定时间去检测其状态，由主goroutine负责信号处理等，再接收到信号时kill其他的goroutine。程序运行了一段时间发现，有些redis实例的对应zookeeper的信息不更新，通过日志发现对应redis的goroutine挂掉了。阅读源码发现貌似是zk的第三方库抛出一个非预期的异常导致。
 
